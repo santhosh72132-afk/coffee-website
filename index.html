@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Coffee Day</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf3;
+    color: #382419;
+}
+
+/* NAVBAR */
+header {
+    background: #321b12;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #f5b544;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #f5b544;
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HOME */
+#home {
+    min-height: 90vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero-content span {
+    color: #f5b544;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #d58b27;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #a96113;
+}
+
+/* COMMON */
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #806b5d;
+    margin-bottom: 45px;
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    line-height: 1.9;
+    color: #715b4d;
+}
+
+/* MENU */
+#menu {
+    background: #f4e8d9;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    transition: .3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.menu-card h3 {
+    margin: 18px 0 10px;
+}
+
+.menu-card p {
+    color: #806b5d;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #b56c16;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* OFFERS */
+#offers {
+    text-align: center;
+    background: #3b2115;
+    color: white;
+}
+
+.offer-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px;
+    border: 2px solid #d58b27;
+    border-radius: 15px;
+}
+
+.offer-box h2 {
+    color: #f5b544;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.offer-box p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* CONTACT */
+#contact {
+    text-align: center;
+}
+
+.contact-info {
+    line-height: 2.2;
+    margin-bottom: 30px;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 14px;
+    border: 1px solid #d2bca8;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* FOOTER */
+footer {
+    background: #321b12;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer span {
+    color: #f5b544;
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #321b12;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        margin: 12px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">☕ Cafe Coffee Day</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#menu" onclick="closeMenu()">Menu</a>
+        <a href="#offers" onclick="closeMenu()">Offers</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- SECTION 1: HOME -->
+<section id="home">
+    <div class="hero-content">
+        <h1>Discover The Taste Of <span>Coffee</span></h1>
+        <p>
+            Life happens, coffee helps!
+            Enjoy freshly brewed coffee, delicious snacks
+            and unforgettable moments at Cafe Coffee Day.
+        </p>
+        <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+</section>
+
+<!-- SECTION 2: ABOUT -->
+<section id="about">
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
+             alt="Coffee shop interior">
+
+        <div>
+            <h2>About Our Cafe</h2>
+            <p>
+                Welcome to Cafe Coffee Day!
+                We believe every cup of coffee has a story.
+                Our cafe is a place to relax, meet friends
+                and enjoy the wonderful taste of freshly
+                prepared coffee.
+            </p>
+            <br>
+            <p>
+                From classic espresso to delicious cold coffee,
+                we have something special for every coffee lover.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: MENU -->
+<section id="menu">
+    <h2 class="section-title">Our Popular Menu</h2>
+    <p class="section-subtitle">Fresh coffee, delicious moments.</p>
+
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700"
+                 alt="Cappuccino">
+            <h3>Cappuccino</h3>
+            <p>Rich espresso with creamy milk foam.</p>
+            <div class="price">₹149</div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700"
+                 alt="Cold coffee">
+            <h3>Cold Coffee</h3>
+            <p>Refreshing chilled coffee delight.</p>
+            <div class="price">₹179</div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700"
+                 alt="Latte">
+            <h3>Classic Latte</h3>
+            <p>Smooth coffee with steamed milk.</p>
+            <div class="price">₹159</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECTION 4: OFFERS -->
+<section id="offers">
+    <div class="offer-box">
+        <h2>Special Coffee Offer!</h2>
+        <p>
+            Make your coffee moments extra special.
+            Enjoy our featured coffee selection
+            with friends and family.
+        </p>
+        <a href="#menu" class="btn">Explore Offers</a>
+    </div>
+</section>
+
+<!-- SECTION 5: CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">We would love to hear from you!</p>
+
+    <div class="contact-info">
+        <p>📍 Location: Your City, India</p>
+        <p>📞 Phone: +91 98765 43210</p>
+        <p>✉️ Email: hello@cafecoffeeday.example</p>
+    </div>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 <span>Cafe Coffee Day</span>. All Rights Reserved.</p>
+    <p>Made with ☕ and Love</p>
+</footer>
+
+<script>
+
+// MOBILE MENU
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("active");
+}
+
+// CONTACT FORM
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("Thank you! Your message has been received.");
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
+
